@@ -388,6 +388,10 @@ html{scroll-padding-top:5.5rem}
 @media (prefers-reduced-motion:reduce){.kx-wa,.kx-wa-btn::before{transition:none;animation:none}}
 #preview-header>div{transition:background-color .6s ease,backdrop-filter .6s ease,border-color .6s ease}
 #preview-header.kx-scrolled>div{background:rgb(245 242 235/.86)!important;-webkit-backdrop-filter:blur(16px) saturate(1.1);backdrop-filter:blur(16px) saturate(1.1);border-bottom-color:rgb(221 214 202/.9)!important}
+/* montañas en relieve de papel */
+section[aria-labelledby="hero-title"] ol,section[aria-labelledby="hero-title"] ol *,section[aria-labelledby="hero-title"] span.text-eyebrow{color:#6e6862!important}
+section[aria-labelledby="hero-title"] ol a:hover{color:#5e1b24!important}
+@media (max-width:767px){.konek-hero-mountain img{width:250%!important}}
 </style><script>if(matchMedia('(prefers-reduced-motion: no-preference)').matches&&'IntersectionObserver' in window)document.documentElement.classList.add('kx-anim')</script><style id="konek-brand">
 body{font-family:var(--font-serif)!important;font-weight:300;font-size-adjust:.47}
 h1,h2,h3,.font-serif,.text-display,.kq-user p,.kq-item-q,.kq-name,.kq-count{font-size-adjust:none}
@@ -703,13 +707,13 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const bar=document.createElement('div');bar.className='kx-progress';bar.setAttribute('aria-hidden','true');bar.innerHTML='<span></span>';document.body.appendChild(bar);
 const fill=bar.firstChild;
 // parallax sutil de las montañas del hero
-const mountains=[...document.querySelectorAll('.konek-hero-mountain img')];
+const mountains=[...document.querySelectorAll('.konek-hero-mountain img')].map(i=>i.parentElement);
 const wa=document.querySelector('[data-kx-wa]');const head=document.getElementById('preview-header');
 let ticking=false;
 function frame(){ticking=false;const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
  if(head)head.classList.toggle('kx-scrolled',y>8);
  fill.style.transform='scaleX('+(h>0?Math.min(1,y/h):0)+')';
- if(!reduce&&y<innerHeight*1.4)mountains.forEach((m,i)=>{m.style.translate='0 '+(y*(i===0?0.04:0.1)).toFixed(1)+'px';});
+ if(!reduce&&innerWidth>=768&&y<innerHeight*1.4)mountains.forEach((m,i)=>{m.style.transform='translate3d(0,'+(y*(i===0?0.05:0.12)).toFixed(1)+'px,0)';});
  if(wa&&y>Math.min(500,innerHeight*.5))wa.classList.add('kx-wa-in');}
 addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(frame);}},{passive:true});frame();
 if(wa){setTimeout(()=>wa.classList.add('kx-wa-in'),3500);
