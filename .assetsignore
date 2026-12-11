@@ -1,5 +1,8 @@
 .git
+.git/
+.git/**
 .github
+.github/**
 .assetsignore
 .nojekyll
 wrangler.jsonc

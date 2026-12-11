@@ -2,6 +2,7 @@
   // Cloudflare Workers config: sitio estático (sin script), se publica tal cual desde la raíz del repo.
   "name": "konek-site",
   "compatibility_date": "2026-12-01",
+  "preview_urls": false,
   "assets": {
     "directory": ".",
     "html_handling": "auto-trailing-slash"
